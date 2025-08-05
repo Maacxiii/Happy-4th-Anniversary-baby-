@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz !! OwO</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loading-screen">
+<div class="loading-text">Preparing something special for you... 🧸</div>
+</div>
+
+<!-- Start Section -->
+<section id="start-section">
+<h1 class = "text-color">Hey Love ❤️</h1>
+<p class= "text-color">I made a little quiz for you hehe</p>
+<button onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<!-- Quiz Section -->
+<!-- Quiz Section -->
+<section id="quiz-section" style="display: none;">
+ <h2 class="quiz-title">💘 Let's See What You Remember N word 🫧</h2>
+ <div class="quiz-container">
+   <div class="question-card">
+     <label>What is the first nickname I gave you?</label>
+     <input type="text" id="q1">
+   </div>
+   <div class="question-card">
+     <label>Who was the first to know about our relationship?</label>
+     <input type="text" id="q2">
+   </div>
+   <div class="question-card">
+     <label>Who said "I love you" first?</label>
+     <input type="text" id="q3">
+   </div>
+   <div class="question-card">
+     <label>When is the very first time we talked to each other?</label>
+     <input type="text" id="q4">
+   </div>
+   <button id="submit-btn" onclick="submitQuiz()">Submit</button>
+ </div>
+</section>
+
+
+<!-- Love Meter -->
+<section id="love-meter" style="display: none;">
+<h2 class="text-color">Love Meter 💖</h2>
+<div class="meter">
+  <div class="meter-fill" id="meter-fill"></div>
+</div>
+<div id="love-message"></div>
+</section>
+<!-- Love Letter Section -->
+<!-- Love Letter Section -->
+<section id="love-letter-section" style="display: none;">
+<div id="letter">
+ <!-- ✨ Sparkles (place these first) -->
+ <div class="sparkle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+ <div class="sparkle" style="top: 40%; left: 50%; animation-delay: 1.5s;"></div>
+ <div class="sparkle" style="top: 60%; left: 30%; animation-delay: 3s;"></div>
+ <div class="sparkle" style="top: 80%; left: 70%; animation-delay: 4.5s;"></div>
+ <div class="sparkle" style="top: 25%; left: 85%; animation-delay: 2.3s;"></div>
+  <h2>My Lovey Dovey 🥺</h2>
+  <p>Happy 4 months with you, my darling.<br>
+  I still find myself in awe every single day — that someone as wonderful as you exists… and that I get to call you mine.<br>
+  You are patient, persevering, gentle, understanding, endlessly loving, caring, talented, intelligent, adorable — everything I could’ve ever dreamed of in a partner. But beyond all those traits, it’s your heart that captivates me most. The way you love — deeply, wholeheartedly, and without holding back — it moves me.</p>
+
+  <p>There have been times I gave you a hard time. Moments when I was clouded with emotions, unsure of how to love rightly. And yet, even then, you stayed. You understood me when I didn’t even understand myself. You gave me grace when I couldn’t ask for it. That is something I will never forget — the way you choose me again and again, especially when it isn’t easy.</p>
+
+  <p>Your love doesn’t come with conditions. It comes with arms wide open, with softness in every word you speak, and warmth in every message you send. You wrap me in comfort, even from miles away. I feel so unbelievably cherished when I’m with you. You make me feel like the most loved woman in the world.</p>
+
+  <p>Your presence — even in the form of a simple “wyd” — never fails to brighten up my day. The way you call me your baby, the way you giggle and laugh with me, the way you make space for me in your everyday life — it means the world. I carry those little moments with me like treasures, and they’ve become part of the joy I live in now.</p>
+
+  <p>I admire you deeply. Your honesty, your openness, the way you pour out your heart so freely to me — it's rare and beautiful. You’ve shown me a kind of love that doesn’t run when things get hard. Instead, you stay. You work through the mess. You hold my hand through the storm. And you do it all while reminding me how much I’m loved.</p>
+
+  <p>Sure, we’ve had our ups and downs. But those moments aren’t marks of weakness — they’re signs that we’re real, that we’re growing, that we’re building something rooted and strong. And I know, without a doubt, that we’re becoming better together.</p>
+
+  <p>I want to grow with you — in love, in faith, in life. I want to keep learning how to love you better every day, to become the kind of partner you deserve. Because you, my love, deserve nothing less than the very best of me.</p>
+
+  <p>Thank you for loving me. Thank you for choosing me. I can’t wait to spend not just more months, but many years — a lifetime — with you.<br>
+  You make me feel like the luckiest woman alive.<br>
+  I love you, endlessly.<br>
+
+  -Cai 💘</p>
+</div>
+</section>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(createHeart, 500);
+window.onload = function () {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hidden');
+  }, 3000);
+};
+
+function startQuiz() {
+  document.getElementById('start-section').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+}
+
+function submitQuiz() {
+  const answers = [
+    document.getElementById('q1').value.trim().toLowerCase(),
+    document.getElementById('q2').value.trim().toLowerCase(),
+    document.getElementById('q3').value.trim().toLowerCase(),
+    document.getElementById('q4').value.trim().toLowerCase()
+  ];
+
+  let score = 0;
+  if (answers[0] === 'baba') score++;
+  if (answers[1] === 'riri') score++;
+  if (answers[2] === 'me') score++;
+  if (answers[3] === 'april 6') score++;
+
+  const fill = document.getElementById('meter-fill');
+  const message = document.getElementById('love-message');
+
+  if (score === 4) {
+    // All correct: show meter then letter
+    document.getElementById('quiz-section').style.display = 'none';
+    document.getElementById('love-meter').style.display = 'block';
+
+    fill.style.width = '0%'; // Reset
+    setTimeout(() => {
+      fill.style.width = '100%';
+    }, 50);
+
+    const messages = [
+      "BOOOO!! YOU STINK!!! (ik you put the wrong questions intently, you ain't slick)",
+      "nawww, you ain't tuff",
+      "think harder dumbo",
+      "not bad ig..",
+      "YIPEEEE MY BABY DID IT!!"
+    ];
+
+    message.innerText = messages[score];
+
+    setTimeout(() => {
+      document.getElementById('love-meter').style.display = 'none';
+      document.getElementById('love-letter-section').style.display = 'block';
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+      });
+    }, 4000);
+  } else {
+    // Wrong answers: show alert and restart quiz
+    alert("SKILL ISSUE HAHAHAHAHAHAHAHA (I know you made a mistake intentionally, you ain't tuff)");
+
+    // Reset inputs
+    document.getElementById('q1').value = '';
+    document.getElementById('q2').value = '';
+    document.getElementById('q3').value = '';
+    document.getElementById('q4').value = '';
+
+    // Stay on quiz section
+  }
+}
+
+</script>
+</body>
+</html>
